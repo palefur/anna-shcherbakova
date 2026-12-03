@@ -38,7 +38,6 @@
             position: relative;
         }
 
-        /* Snowflake animation */
         body::before {
             content: '';
             position: fixed;
@@ -74,7 +73,6 @@
             z-index: 2;
         }
 
-        /* Hero Section */
         .hero {
             position: relative;
             text-align: center;
@@ -120,7 +118,6 @@
             box-shadow: 0 4px 15px rgba(126, 200, 227, 0.4);
         }
 
-        /* Navigation */
         .nav-tabs {
             display: flex;
             justify-content: center;
@@ -150,7 +147,6 @@
             transform: translateY(-2px);
         }
 
-        /* Sections */
         .section {
             display: none;
             background: rgba(255, 255, 255, 0.95);
@@ -180,7 +176,6 @@
             display: inline-block;
         }
 
-        /* Text Styling */
         .reading-text {
             font-family: 'Lora', serif;
             font-size: 1.2rem;
@@ -224,7 +219,6 @@
 
         .vocab-word:hover::after { opacity: 1; }
 
-        /* Vocabulary Panel */
         .vocab-panel {
             background: linear-gradient(135deg, var(--ice-dark), var(--ice-mid));
             color: var(--text-light);
@@ -258,7 +252,6 @@
 
         .vocab-item strong { color: var(--ice-light); }
 
-        /* Exercises */
         .exercise {
             background: linear-gradient(135deg, #f8fbfd, #e8f4f8);
             border-radius: 15px;
@@ -396,42 +389,181 @@
             border-color: #ff3b5c !important;
         }
 
-        /* Progress Section */
-        .progress-bar {
-            background: rgba(26, 42, 74, 0.1);
-            height: 25px;
-            border-radius: 15px;
-            overflow: hidden;
+        /* ИТОГ: ФИГУРНОЕ КАТАНИЕ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
             margin: 25px 0;
-            border: 2px solid var(--ice-light);
+        }
+        .stat-card {
+            background: linear-gradient(135deg, var(--ice-dark), var(--ice-mid));
+            color: var(--text-light);
+            border-radius: 18px;
+            padding: 22px 18px;
+            text-align: center;
+            border: 1px solid rgba(126, 200, 227, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '❄';
+            position: absolute;
+            top: -10px;
+            right: -5px;
+            font-size: 3rem;
+            opacity: 0.1;
+        }
+        .stat-card .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: var(--gold);
+            display: block;
+            line-height: 1.1;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+        .stat-card .stat-label {
+            font-size: 0.85rem;
+            color: var(--silver);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-top: 6px;
         }
 
+        .progress-bar {
+            background: rgba(26, 42, 74, 0.15);
+            height: 28px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 22px 0 10px;
+            border: 2px solid var(--ice-light);
+        }
         .progress-fill {
             height: 100%;
             background: linear-gradient(90deg, var(--ice-blue), var(--accent), var(--gold));
             width: 0%;
-            transition: width 0.8s ease;
-            box-shadow: 0 0 20px rgba(126, 200, 227, 0.5);
+            transition: width 1s ease;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            border-radius: 12px;
+        }
+        .progress-caption {
+            text-align: center;
+            font-weight: 600;
+            color: var(--ice-dark);
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+
+        .checklist {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(126, 200, 227, 0.08), rgba(255, 215, 0, 0.05));
+            border-radius: 15px;
+            border: 1px dashed var(--ice-blue);
+        }
+        .check-item {
+            background: white;
+            border: 2px solid var(--ice-light);
+            color: var(--ice-mid);
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .check-item::before {
+            content: '⛸';
+            font-size: 1rem;
+        }
+        .check-item.done {
+            background: linear-gradient(135deg, var(--ice-blue), var(--accent));
+            border-color: var(--accent);
+            color: var(--ice-deep);
+            box-shadow: 0 4px 15px rgba(126, 200, 227, 0.5);
+        }
+        .check-item.done::before {
+            content: '✓';
+            font-weight: 800;
         }
 
         .stamp {
             display: none;
             text-align: center;
             font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            color: var(--ice-dark);
-            border: 5px solid var(--ice-blue);
-            padding: 25px;
-            border-radius: 20px;
-            transform: rotate(-5deg);
-            margin-top: 25px;
-            animation: stampIn 0.6s ease;
-            background: linear-gradient(135deg, rgba(126, 200, 227, 0.2), rgba(255, 215, 0, 0.1));
+            font-size: 2.6rem;
+            color: var(--ice-deep);
+            border: 6px double var(--gold);
+            padding: 30px 25px;
+            border-radius: 50%;
+            width: 280px;
+            height: 280px;
+            margin: 30px auto;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.2), rgba(126, 200, 227, 0.15));
+            animation: medalIn 0.8s ease;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+        }
+        .stamp .medal-icon {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .stamp .medal-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--ice-deep);
+            letter-spacing: 2px;
+        }
+        .stamp .medal-sub {
+            font-size: 0.95rem;
+            color: var(--ice-mid);
+            font-style: italic;
+            margin-top: 6px;
+        }
+        @keyframes medalIn {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            60% { transform: scale(1.1) rotate(10deg); }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
         }
 
-        @keyframes stampIn {
-            0% { transform: scale(2) rotate(-20deg); opacity: 0; }
-            100% { transform: scale(1) rotate(-5deg); opacity: 1; }
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(126, 200, 227, 0.1));
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid var(--gold);
+        }
+        .score-display .score-label {
+            font-size: 0.9rem;
+            color: var(--ice-mid);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .score-display .score-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
         }
 
         .hint {
@@ -462,7 +594,6 @@
 <body>
 
 <div class="container">
-    <!-- Hero Section -->
     <div class="hero">
         <img src="anna.jpg" alt="Анна Щербакова на льду" class="hero-image">
         <h1>Анна Щербакова</h1>
@@ -477,7 +608,6 @@
         <button class="nav-btn" onclick="showSection('progress')">🏆 Итог</button>
     </nav>
 
-    <!-- TEXT SECTION -->
     <div id="text" class="section active">
         <h2>Текст для чтения</h2>
         <div class="reading-text">
@@ -500,7 +630,6 @@
         <p class="vocab-hint">❄ Нажмите на выделенные слова, чтобы добавить их в свой словарь!</p>
     </div>
 
-    <!-- VOCABULARY SECTION -->
     <div id="vocab" class="section">
         <h2>Мой словарик</h2>
         <p>Слова, на которые вы нажали в тексте, появятся здесь. Нажмите на слово, чтобы скрыть перевод и проверить себя.</p>
@@ -529,11 +658,9 @@
         </div>
     </div>
 
-    <!-- EXERCISES SECTION -->
     <div id="exercises" class="section">
         <h2>Упражнения</h2>
 
-        <!-- Exercise 1 -->
         <div class="exercise" id="ex1">
             <h3>1. Заполните пропуски (информация из текста)</h3>
             <div class="fill-blank-row">
@@ -572,7 +699,6 @@
             <div id="feedback-ex1" class="feedback"></div>
         </div>
 
-        <!-- Exercise 2 -->
         <div class="exercise" id="ex2">
             <h3>2. Выберите правильный ответ по тексту</h3>
             
@@ -607,7 +733,6 @@
             <div id="feedback-ex2" class="feedback"></div>
         </div>
 
-        <!-- Exercise 3 -->
         <div class="exercise" id="ex3">
             <h3>3. Поставьте слова в скобках в нужную форму</h3>
             <div class="question">
@@ -623,7 +748,6 @@
             <div id="feedback-ex3" class="feedback"></div>
         </div>
 
-        <!-- Exercise 4 -->
         <div class="exercise" id="ex4">
             <h3>4. Ответьте письменно на вопросы (кратко)</h3>
             <div class="question">
@@ -638,7 +762,6 @@
             </div>
         </div>
 
-        <!-- Exercise 5 (Invented) -->
         <div class="exercise" id="ex5">
             <h3>5. Верно или Неверно? (Дополнительное задание)</h3>
             <div class="question">
@@ -668,31 +791,60 @@
 
     </div>
 
-    <!-- PROGRESS SECTION -->
     <div id="progress" class="section">
-        <h2>Итог: Ваш результат</h2>
-        <p>Выполните все упражнения, чтобы получить заветный штамп «ПРИНЯТО!»</p>
-        
+        <h2>🏅 Итог: ваше выступление на льду</h2>
+        <p style="color: var(--ice-mid); text-align: center; max-width: 600px; margin: 0 auto 20px;">
+            Выполните все элементы программы и соберите словарик — тогда судьи поставят высший балл и вы получите <strong>золотую медаль</strong>! ❄
+        </p>
+
+        <div class="score-display">
+            <div class="score-label">Оценка за прокат</div>
+            <div class="score-value" id="score-value">0.0</div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-num" id="stat-ex">0 / 5</span>
+                <span class="stat-label">Элементов зачтено</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="stat-words">0 / 8</span>
+                <span class="stat-label">Слов в словарике</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="stat-correct">0</span>
+                <span class="stat-label">Верных ответов</span>
+            </div>
+        </div>
+
         <div class="progress-bar">
             <div class="progress-fill" id="progress-fill"></div>
         </div>
-        <p style="text-align: center; font-weight: 600; color: var(--ice-dark);">Прогресс: <span id="progress-text">0</span>%</p>
+        <p class="progress-caption">Прогресс программы: <span id="progress-text">0</span>%</p>
 
-        <div id="stamp" class="stamp">
-            ✅ ПРИНЯТО! <br>
-            <span style="font-size: 1.1rem; color: var(--ice-mid);">Отличная работа!</span>
+        <div class="checklist" id="checklist">
+            <span class="check-item" data-ex="ex1">Элемент 1 — Пропуски</span>
+            <span class="check-item" data-ex="ex2">Элемент 2 — Тест</span>
+            <span class="check-item" data-ex="ex3">Элемент 3 — Формы слов</span>
+            <span class="check-item" data-ex="ex4">Элемент 4 — Письменно</span>
+            <span class="check-item" data-ex="ex5">Элемент 5 — Верно/Неверно</span>
         </div>
 
-        <div style="text-align: center; margin-top: 35px;">
-            <button class="check-btn" onclick="calculateProgress()">Обновить прогресс</button>
-            <button class="check-btn" style="background: linear-gradient(135deg, var(--gold), #ffb703); margin-left: 15px;" onclick="resetAll()">Начать заново</button>
+        <div id="stamp" class="stamp">
+            <span class="medal-icon">🥇</span>
+            <span class="medal-text">ЗОЛОТО!</span>
+            <span class="medal-sub">Отличный прокат!</span>
+        </div>
+
+        <div class="result-actions">
+            <button class="check-btn" onclick="downloadVocab()">⬇ Скачать словарик (TXT)</button>
+            <button class="check-btn" style="background: linear-gradient(135deg, var(--gold), #ffb703);" onclick="resetAll()">↺ Начать прокат заново</button>
         </div>
     </div>
 
 </div>
 
 <script>
-    // Tab Navigation
     function showSection(sectionId) {
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -705,19 +857,16 @@
         }
     }
 
-    // Vocabulary Logic
     let collectedWords = new Set();
 
     document.querySelectorAll('.vocab-word').forEach(word => {
         word.addEventListener('click', function() {
             const ru = this.textContent;
-            const en = this.getAttribute('data-en');
             
             if (!collectedWords.has(ru)) {
                 collectedWords.add(ru);
                 updateVocabList();
                 
-                // Visual feedback
                 this.style.background = 'rgba(126, 200, 227, 0.3)';
                 setTimeout(() => {
                     this.style.background = '';
@@ -761,7 +910,6 @@
         updateVocabList();
     }
 
-    // Exercise Checking Logic
     function normalize(str) {
         return str.trim().toLowerCase().replace(/ё/g, 'е');
     }
@@ -885,39 +1033,91 @@
     }
 
     function calculateProgress() {
-        let score = 0;
-        let total = 4;
-        
-        const ex1Inputs = document.querySelectorAll('#ex1 input');
-        let ex1Correct = 0;
-        ex1Inputs.forEach(i => { if(normalize(i.value) === normalize(i.getAttribute('data-answer'))) ex1Correct++; });
-        if(ex1Correct === ex1Inputs.length) score++;
-        
-        if(document.querySelector('input[name="q1"]:checked')?.value === 'b' &&
-           document.querySelector('input[name="q2"]:checked')?.value === 'c' &&
-           document.querySelector('input[name="q3"]:checked')?.value === 'b') score++;
-           
-        const ex3Inputs = document.querySelectorAll('#ex3 input');
-        let ex3Correct = 0;
-        ex3Inputs.forEach(i => { if(normalize(i.value) === normalize(i.getAttribute('data-answer'))) ex3Correct++; });
-        if(ex3Correct === ex3Inputs.length) score++;
-        
-        if(document.querySelector('input[name="tf1"]:checked')?.value === 'false' &&
-           document.querySelector('input[name="tf2"]:checked')?.value === 'true' &&
-           document.querySelector('input[name="tf3"]:checked')?.value === 'false') score++;
+        let done = {};
+        let correctTotal = 0;
 
-        const percent = Math.round((score / total) * 100);
+        const ex1 = document.querySelectorAll('#ex1 input');
+        let c1 = 0;
+        ex1.forEach(i => { if (normalize(i.value) === normalize(i.getAttribute('data-answer'))) c1++; });
+        correctTotal += c1;
+        done.ex1 = c1 === ex1.length && ex1.length > 0;
+
+        const a2 = { q1: 'b', q2: 'c', q3: 'b' };
+        let c2 = 0;
+        for (let q in a2) {
+            const sel = document.querySelector(`input[name="${q}"]:checked`);
+            if (sel && sel.value === a2[q]) c2++;
+        }
+        correctTotal += c2;
+        done.ex2 = c2 === 3;
+
+        const ex3 = document.querySelectorAll('#ex3 input');
+        let c3 = 0;
+        ex3.forEach(i => { if (normalize(i.value) === normalize(i.getAttribute('data-answer'))) c3++; });
+        correctTotal += c3;
+        done.ex3 = c3 === ex3.length && ex3.length > 0;
+
+        const ex4 = document.querySelectorAll('#ex4 textarea');
+        let c4 = 0;
+        ex4.forEach(t => { if (t.value.trim().length >= 3) c4++; });
+        correctTotal += c4;
+        done.ex4 = c4 === ex4.length && ex4.length > 0;
+
+        const a5 = { tf1: 'false', tf2: 'true', tf3: 'false' };
+        let c5 = 0;
+        for (let q in a5) {
+            const sel = document.querySelector(`input[name="${q}"]:checked`);
+            if (sel && sel.value === a5[q]) c5++;
+        }
+        correctTotal += c5;
+        done.ex5 = c5 === 3;
+
+        const doneCount = Object.values(done).filter(Boolean).length;
+        document.getElementById('stat-ex').textContent = doneCount + ' / 5';
+        document.getElementById('stat-words').textContent = collectedWords.size + ' / 8';
+        document.getElementById('stat-correct').textContent = correctTotal;
+
+        document.querySelectorAll('.check-item').forEach(item => {
+            item.classList.toggle('done', done[item.dataset.ex]);
+        });
+
+        const percent = Math.round((doneCount / 5) * 100);
+        const score = (percent / 100 * 6.0).toFixed(1);
         document.getElementById('progress-fill').style.width = percent + '%';
         document.getElementById('progress-text').textContent = percent;
-        
+        document.getElementById('score-value').textContent = score;
+
+        const stamp = document.getElementById('stamp');
         if (percent === 100) {
-            document.getElementById('stamp').style.display = 'block';
+            stamp.style.display = 'flex';
         } else {
-            document.getElementById('stamp').style.display = 'none';
+            stamp.style.display = 'none';
         }
     }
 
+    function downloadVocab() {
+        if (collectedWords.size === 0) {
+            alert('Словарик пока пуст! Вернитесь к тексту и нажмите на подчёркнутые слова ❄');
+            return;
+        }
+        let txt = '❄ Анна Щербакова — Словарик фигуристки (А2–В1) ❄\n';
+        txt += '========================================\n\n';
+        collectedWords.forEach(ru => {
+            let en = '';
+            document.querySelectorAll('.vocab-word').forEach(el => {
+                if (el.textContent === ru) en = el.getAttribute('data-en');
+            });
+            txt += '⛸ ' + ru + ' — ' + en + '\n';
+        });
+        const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'anna-shcherbakova-slovarik.txt';
+        a.click();
+    }
+
     function resetAll() {
+        if (!confirm('Начать прокат заново? Весь прогресс будет сброшен.')) return;
         document.querySelectorAll('input[type="text"], textarea').forEach(i => {
             i.value = '';
             i.classList.remove('correct-answer', 'incorrect-answer');
@@ -930,10 +1130,8 @@
             f.style.display = 'none';
             f.className = 'feedback';
         });
-        document.getElementById('progress-fill').style.width = '0%';
-        document.getElementById('progress-text').textContent = '0';
-        document.getElementById('stamp').style.display = 'none';
         resetVocab();
+        calculateProgress();
         window.scrollTo(0, 0);
     }
 </script>
