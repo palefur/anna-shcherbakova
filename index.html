@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анна Щербакова – Читаем по-русски (А2-В1)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Unbounded:wght@400;600;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg0: #240b4d;
+            --bg1: #3b1276;
+            --bg2: #5b1e9e;
+            --mag: #f02fae;
+            --mag2: #c1128f;
+            --amber: #ffb703;
+            --orange: #fb8500;
+            --cyan: #25d5f2;
+            --cyan2: #0e9cc0;
+            --blue: #4f7dff;
+            --green: #22c55e;
+            --red: #ff3b5c;
+            --paper: #fff9ef;
+            --ink: #251a52;
+            --text: #f6efff;
+            --navH: 66px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg0);
+            background-image: 
+                radial-gradient(1100px 700px at 85% -10%, rgba(240, 47, 174, 0.32), transparent 60%),
+                radial-gradient(900px 650px at -10% 30%, rgba(79, 125, 255, 0.30), transparent 60%),
+                linear-gradient(165deg, var(--bg0), var(--bg1) 45%, var(--bg2) 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+
+        h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 2.2rem;
+            color: var(--amber);
+            text-shadow: 0 0 20px rgba(255, 183, 3, 0.4);
+            margin-bottom: 10px;
+        }
+
+        .level-badge {
+            display: inline-block;
+            background: var(--mag);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--cyan);
+            color: var(--cyan);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--cyan);
+            color: var(--bg0);
+            box-shadow: 0 0 15px rgba(37, 213, 242, 0.5);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            background: rgba(255, 249, 239, 0.95);
+            color: var(--ink);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-family: 'Unbounded', sans-serif;
+            color: var(--mag2);
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--amber);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Text Styling */
+        .reading-text {
+            font-family: 'Lora', serif;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #1a1a1a;
+        }
+
+        .vocab-word {
+            color: var(--mag2);
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-color: var(--cyan);
+            text-decoration-thickness: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .vocab-word:hover {
+            background: rgba(240, 47, 174, 0.1);
+            color: var(--mag);
+        }
+
+        .vocab-word::after {
+            content: "📖";
+            font-size: 0.8rem;
+            position: absolute;
+            top: -10px;
+            right: -15px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .vocab-word:hover::after { opacity: 1; }
+
+        /* Vocabulary Panel */
+        .vocab-panel {
+            background: var(--bg1);
+            color: var(--text);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .vocab-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .vocab-item {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid var(--amber);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .vocab-item:hover { background: rgba(255,255,255,0.2); }
+        .vocab-item strong { color: var(--cyan); }
+
+        /* Exercises */
+        .exercise {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .exercise h3 {
+            color: var(--bg2);
+            margin-bottom: 15px;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .question {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .question p {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        .options label:hover { background: rgba(79, 125, 255, 0.1); }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            margin-top: 5px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--cyan2);
+        }
+
+        .fill-blank-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+
+        .fill-blank-row label {
+            min-width: 180px;
+            font-weight: 600;
+        }
+
+        .fill-blank-row input {
+            flex: 1;
+        }
+
+        .check-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(34, 197, 94, 0.4);
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: rgba(34, 197, 94, 0.2);
+            color: #15803d;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background: rgba(255, 59, 92, 0.2);
+            color: #d90429;
+            display: block;
+        }
+
+        .correct-answer {
+            background: rgba(34, 197, 94, 0.3) !important;
+            border-color: var(--green) !important;
+        }
+
+        .incorrect-answer {
+            background: rgba(255, 59, 92, 0.3) !important;
+            border-color: var(--red) !important;
+        }
+
+        /* Progress Section */
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyan), var(--green));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .stamp {
+            display: none;
+            text-align: center;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 2rem;
+            color: var(--green);
+            border: 4px solid var(--green);
+            padding: 20px;
+            border-radius: 15px;
+            transform: rotate(-5deg);
+            margin-top: 20px;
+            animation: stampIn 0.5s ease;
+        }
+
+        @keyframes stampIn {
+            0% { transform: scale(2) rotate(-20deg); opacity: 0; }
+            100% { transform: scale(1) rotate(-5deg); opacity: 1; }
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+            .fill-blank-row { flex-direction: column; align-items: flex-start; }
+            .fill-blank-row label { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Анна Щербакова</h1>
+        <div class="level-badge">Уровень ТРКИ: А2–В1 (Базовый / Пороговый)</div>
+        <p style="opacity: 0.8; max-width: 600px; margin: 0 auto;">
+            Интерактивный текст для чтения. Нажимайте на подчёркнутые слова, чтобы добавить их в словарь и увидеть перевод.
+        </p>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="nav-btn active" onclick="showSection('text')">📖 Текст</button>
+        <button class="nav-btn" onclick="showSection('vocab')">📚 Словарь</button>
+        <button class="nav-btn" onclick="showSection('exercises')">✏️ Упражнения</button>
+        <button class="nav-btn" onclick="showSection('progress')">🏆 Итог</button>
+    </nav>
+
+    <!-- TEXT SECTION -->
+    <div id="text" class="section active">
+        <h2>Текст для чтения</h2>
+        <div class="reading-text">
+            <p><span class="vocab-word" data-en="figure skater (female)">Фигуристка</span> Анна Щербакова родилась в Москве 28 марта 2004 года. Её отца зовут Станислав, поэтому полное имя спортсменки – Анна Станиславовна Щербакова.</p>
+            
+            <p>Аня родом из <span class="vocab-word" data-en="large family (with many children)">многодетной</span> семьи. У неё есть старшая сестра Инна и младшая сестра Яна. Они очень дружны и любят друг друга.</p>
+            
+            <p>Дедушка Анны – профессор физики, папа – тоже физик, а мама – геолог.</p>
+            
+            <p>Анна начала <span class="vocab-word" data-en="to engage in, to practice (sports/hobbies)">заниматься</span> фигурным катанием в 2007 году, когда ей было три с половиной года. Её старшая сестра Инна увидела по телевизору фигурное катание, ей понравилось, и она пришла в <span class="vocab-word" data-en="club, section (for sports)">секцию</span> и стала заниматься. Вслед за сестрой пришла и Анна.</p>
+            
+            <p>Маленькой девочке очень нравилось кататься. Она радовалась и получала <span class="vocab-word" data-en="pleasure, enjoyment">удовольствие</span> от скорости, <span class="vocab-word" data-en="gliding, sliding">скольжения</span> и льда. Она всегда любила тренироваться и учиться чему-то новому.</p>
+            
+            <p>У Анны Щербаковой есть домашние животные. Это кошка Шипа и собака Бони.</p>
+            
+            <p>У Анны Щербаковой очень <span class="vocab-word" data-en="tight, busy (schedule)">плотный</span> <span class="vocab-word" data-en="schedule, timetable">график</span> из-за тренировок и учёбы, но у неё есть хобби. Она любит готовить и вязать игрушки. Также фигуристка любит путешествовать.</p>
+            
+            <p>27 марта 2021 года Анна Щербакова стала <span class="vocab-word" data-en="champion (female)">чемпионкой</span> мира по фигурному катанию и <span class="vocab-word" data-en="dreams (of)">мечтает</span> поехать на Олимпиаду.</p>
+        </div>
+        <p class="hint" style="margin-top: 20px; text-align: center;">💡 Нажмите на выделенные слова, чтобы добавить их в свой словарь!</p>
+    </div>
+
+    <!-- VOCABULARY SECTION -->
+    <div id="vocab" class="section">
+        <h2>Мой словарик</h2>
+        <p>Слова, на которые вы нажали в тексте, появятся здесь. Нажмите на слово, чтобы скрыть перевод и проверить себя.</p>
+        
+        <div class="vocab-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <span style="color: var(--amber); font-weight: 600;">Собрано слов: <span id="vocab-count">0</span> / 8</span>
+                <button onclick="resetVocab()" style="background: var(--red); color: white; border: none; padding: 5px 15px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">Очистить</button>
+            </div>
+            <div id="vocab-list" class="vocab-list">
+                <p style="grid-column: 1/-1; text-align: center; opacity: 0.7;">Пока пусто. Вернитесь к тексту и нажмите на подчёркнутые слова!</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 30px; color: var(--mag2);">Полный список лексики уровня А2-В1 из текста:</h3>
+        <div class="vocab-list" style="margin-top: 15px;">
+            <div class="vocab-item"><strong>фигуристка</strong> – figure skater</div>
+            <div class="vocab-item"><strong>многодетная семья</strong> – large family</div>
+            <div class="vocab-item"><strong>заниматься</strong> – to practice, to engage in</div>
+            <div class="vocab-item"><strong>секция</strong> – sports club / section</div>
+            <div class="vocab-item"><strong>удовольствие</strong> – pleasure, enjoyment</div>
+            <div class="vocab-item"><strong>скольжение</strong> – gliding</div>
+            <div class="vocab-item"><strong>плотный график</strong> – tight/busy schedule</div>
+            <div class="vocab-item"><strong>чемпионка</strong> – champion (female)</div>
+            <div class="vocab-item"><strong>мечтать</strong> – to dream (of)</div>
+        </div>
+    </div>
+
+    <!-- EXERCISES SECTION -->
+    <div id="exercises" class="section">
+        <h2>Упражнения</h2>
+
+        <!-- Exercise 1 -->
+        <div class="exercise" id="ex1">
+            <h3>1. Заполните пропуски (информация из текста)</h3>
+            <div class="fill-blank-row">
+                <label>Полное имя:</label>
+                <input type="text" data-answer="анна станиславовна щербакова" placeholder="Введите полное имя...">
+            </div>
+            <div class="fill-blank-row">
+                <label>Дата рождения:</label>
+                <input type="text" data-answer="28 марта 2004 года" placeholder="Например: 1 января 2000 года">
+            </div>
+            <div class="fill-blank-row">
+                <label>Род занятий:</label>
+                <input type="text" data-answer="фигуристка" placeholder="Кто она по профессии?">
+            </div>
+            <div class="fill-blank-row">
+                <label>Мама:</label>
+                <input type="text" data-answer="геолог" placeholder="Профессия мамы">
+            </div>
+            <div class="fill-blank-row">
+                <label>Папа:</label>
+                <input type="text" data-answer="физик" placeholder="Профессия папы">
+            </div>
+            <div class="fill-blank-row">
+                <label>Братья/сёстры:</label>
+                <input type="text" data-answer="старшая сестра инна и младшая сестра яна" placeholder="Кто её сёстры?">
+            </div>
+            <div class="fill-blank-row">
+                <label>Хобби:</label>
+                <input type="text" data-answer="готовить и вязать игрушки" placeholder="Что она любит делать?">
+            </div>
+            <div class="fill-blank-row">
+                <label>Домашние животные:</label>
+                <input type="text" data-answer="кошка шипа и собака бони" placeholder="Кто живёт с ней дома?">
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Проверить</button>
+            <div id="feedback-ex1" class="feedback"></div>
+        </div>
+
+        <!-- Exercise 2 -->
+        <div class="exercise" id="ex2">
+            <h3>2. Выберите правильный ответ по тексту</h3>
+            
+            <div class="question">
+                <p>1. Где родилась Анна Щербакова?</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> а) в Санкт-Петербурге</label>
+                    <label><input type="radio" name="q1" value="b"> б) в Москве</label>
+                    <label><input type="radio" name="q1" value="c"> в) в Казани</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>2. Кто мама Анны по профессии?</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> а) физик</label>
+                    <label><input type="radio" name="q2" value="b"> б) профессор</label>
+                    <label><input type="radio" name="q2" value="c"> в) геолог</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>3. Какое хобби есть у Анны?</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> а) играть в футбол и плавать</label>
+                    <label><input type="radio" name="q3" value="b"> б) готовить и вязать игрушки</label>
+                    <label><input type="radio" name="q3" value="c"> в) петь и танцевать</label>
+                </div>
+            </div>
+
+            <button class="check-btn" onclick="checkEx2()">Проверить</button>
+            <div id="feedback-ex2" class="feedback"></div>
+        </div>
+
+        <!-- Exercise 3 -->
+        <div class="exercise" id="ex3">
+            <h3>3. Поставьте слова в скобках в нужную форму</h3>
+            <div class="question">
+                <p>1. Анна начала <input type="text" data-answer="заниматься" style="width: 150px; display: inline-block;" placeholder="(заниматься)"> фигурным катанием в 2007 году.</p>
+            </div>
+            <div class="question">
+                <p>2. Она получала удовольствие от <input type="text" data-answer="скорости" style="width: 150px; display: inline-block;" placeholder="(скорость)">, скольжения и льда.</p>
+            </div>
+            <div class="question">
+                <p>3. У неё есть <input type="text" data-answer="младшая" style="width: 150px; display: inline-block;" placeholder="(младший)"> сестра Яна.</p>
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Проверить</button>
+            <div id="feedback-ex3" class="feedback"></div>
+        </div>
+
+        <!-- Exercise 4 -->
+        <div class="exercise" id="ex4">
+            <h3>4. Ответьте письменно на вопросы (кратко)</h3>
+            <div class="question">
+                <p>1. Почему Анна начала заниматься фигурным катанием?</p>
+                <textarea rows="2" placeholder="Напишите ваш ответ здесь..."></textarea>
+                <p class="hint">Образец ответа: Потому что её старшая сестра Инна увидела фигурное катание по телевизору, и Анна пошла вслед за ней.</p>
+            </div>
+            <div class="question">
+                <p>2. О какой Олимпиаде мечтает Анна?</p>
+                <textarea rows="2" placeholder="Напишите ваш ответ здесь..."></textarea>
+                <p class="hint">Образец ответа: Она мечтает поехать на Олимпийские игры (на Олимпиаду).</p>
+            </div>
+        </div>
+
+        <!-- Exercise 5 (Invented) -->
+        <div class="exercise" id="ex5">
+            <h3>5. Верно или Неверно? (Дополнительное задание)</h3>
+            <div class="question">
+                <p>1. У Анны есть старший брат.</p>
+                <div class="options">
+                    <label><input type="radio" name="tf1" value="false"> Неверно</label>
+                    <label><input type="radio" name="tf1" value="true"> Верно</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>2. Дедушка Анны – профессор физики.</p>
+                <div class="options">
+                    <label><input type="radio" name="tf2" value="true"> Верно</label>
+                    <label><input type="radio" name="tf2" value="false"> Неверно</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>3. Анна не любит путешествовать.</p>
+                <div class="options">
+                    <label><input type="radio" name="tf3" value="false"> Неверно</label>
+                    <label><input type="radio" name="tf3" value="true"> Верно</label>
+                </div>
+            </div>
+            <button class="check-btn" onclick="checkEx5()">Проверить</button>
+            <div id="feedback-ex5" class="feedback"></div>
+        </div>
+
+    </div>
+
+    <!-- PROGRESS SECTION -->
+    <div id="progress" class="section">
+        <h2>Итог: Примут ли ваш текст в печать?</h2>
+        <p>Выполните все упражнения, чтобы получить заветный штамп «ПРИНЯТО!» от редактора.</p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p style="text-align: center; font-weight: 600;">Прогресс: <span id="progress-text">0</span>%</p>
+
+        <div id="stamp" class="stamp">
+            ✅ ПРИНЯТО! <br>
+            <span style="font-size: 1rem; color: var(--ink);">Отличная работа!</span>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="check-btn" style="background: var(--blue);" onclick="calculateProgress()">Обновить прогресс</button>
+            <button class="check-btn" style="background: var(--orange); margin-left: 10px;" onclick="resetAll()">Начать заново</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Tab Navigation
+    function showSection(sectionId) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        
+        document.getElementById(sectionId).classList.add('active');
+        event.target.classList.add('active');
+        
+        if(sectionId === 'progress') {
+            calculateProgress();
+        }
+    }
+
+    // Vocabulary Logic
+    let collectedWords = new Set();
+
+    document.querySelectorAll('.vocab-word').forEach(word => {
+        word.addEventListener('click', function() {
+            const ru = this.textContent;
+            const en = this.getAttribute('data-en');
+            
+            if (!collectedWords.has(ru)) {
+                collectedWords.add(ru);
+                updateVocabList();
+                
+                // Visual feedback
+                this.style.background = 'rgba(34, 197, 94, 0.3)';
+                setTimeout(() => {
+                    this.style.background = '';
+                }, 500);
+            }
+        });
+    });
+
+    function updateVocabList() {
+        const list = document.getElementById('vocab-list');
+        const count = document.getElementById('vocab-count');
+        
+        count.textContent = collectedWords.size;
+        
+        if (collectedWords.size === 0) {
+            list.innerHTML = '<p style="grid-column: 1/-1; text-align: center; opacity: 0.7;">Пока пусто. Вернитесь к тексту и нажмите на подчёркнутые слова!</p>';
+            return;
+        }
+        
+        list.innerHTML = '';
+        collectedWords.forEach(ru => {
+            const wordEl = document.querySelector(`.vocab-word[data-en="${document.querySelector(`.vocab-word`).getAttribute('data-en')}"]`); // fallback logic simplified below
+            
+            // Find the English translation by searching the DOM
+            let en = '';
+            document.querySelectorAll('.vocab-word').forEach(el => {
+                if(el.textContent === ru) en = el.getAttribute('data-en');
+            });
+
+            const item = document.createElement('div');
+            item.className = 'vocab-item';
+            item.innerHTML = `<strong>${ru}</strong> – ${en}`;
+            item.onclick = function() {
+                this.querySelector('span') ? 
+                    this.innerHTML = `<strong>${ru}</strong> – ${en}` : 
+                    this.innerHTML = `<strong>${ru}</strong> – <span style="opacity:0.3">???</span>`;
+            };
+            list.appendChild(item);
+        });
+    }
+
+    function resetVocab() {
+        collectedWords.clear();
+        updateVocabList();
+    }
+
+    // Exercise Checking Logic
+    function normalize(str) {
+        return str.trim().toLowerCase().replace(/ё/g, 'е');
+    }
+
+    function checkEx1() {
+        const inputs = document.querySelectorAll('#ex1 input');
+        let correct = 0;
+        
+        inputs.forEach(input => {
+            const answer = normalize(input.getAttribute('data-answer'));
+            const user = normalize(input.value);
+            
+            if (user === answer || (answer.includes(user) && user.length > 3)) {
+                input.classList.add('correct-answer');
+                input.classList.remove('incorrect-answer');
+                correct++;
+            } else {
+                input.classList.add('incorrect-answer');
+                input.classList.remove('correct-answer');
+            }
+        });
+        
+        const feedback = document.getElementById('feedback-ex1');
+        if (correct === inputs.length) {
+            feedback.textContent = 'Отлично! Все ответы верны.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = `Верно ${correct} из ${inputs.length}. Проверьте выделенные красным поля.`;
+            feedback.className = 'feedback incorrect';
+        }
+    }
+
+    function checkEx2() {
+        const answers = { q1: 'b', q2: 'c', q3: 'b' };
+        let correct = 0;
+        
+        for (let q in answers) {
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            const labels = document.querySelectorAll(`input[name="${q}"]`).forEach(radio => {
+                radio.parentElement.classList.remove('correct-answer', 'incorrect-answer');
+            });
+            
+            if (selected) {
+                if (selected.value === answers[q]) {
+                    selected.parentElement.classList.add('correct-answer');
+                    correct++;
+                } else {
+                    selected.parentElement.classList.add('incorrect-answer');
+                    // Highlight correct one
+                    document.querySelector(`input[name="${q}"][value="${answers[q]}"]`).parentElement.classList.add('correct-answer');
+                }
+            }
+        }
+        
+        const feedback = document.getElementById('feedback-ex2');
+        if (correct === 3) {
+            feedback.textContent = 'Превосходно! Все ответы верны.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = `Верно ${correct} из 3. Правильные ответы подсвечены зелёным.`;
+            feedback.className = 'feedback incorrect';
+        }
+    }
+
+    function checkEx3() {
+        const inputs = document.querySelectorAll('#ex3 input');
+        let correct = 0;
+        
+        inputs.forEach(input => {
+            const answer = normalize(input.getAttribute('data-answer'));
+            const user = normalize(input.value);
+            
+            if (user === answer) {
+                input.classList.add('correct-answer');
+                input.classList.remove('incorrect-answer');
+                correct++;
+            } else {
+                input.classList.add('incorrect-answer');
+                input.classList.remove('correct-answer');
+            }
+        });
+        
+        const feedback = document.getElementById('feedback-ex3');
+        if (correct === inputs.length) {
+            feedback.textContent = 'Отличная работа с формами слов!';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = `Верно ${correct} из ${inputs.length}.`;
+            feedback.className = 'feedback incorrect';
+        }
+    }
+
+    function checkEx5() {
+        const answers = { tf1: 'false', tf2: 'true', tf3: 'false' };
+        let correct = 0;
+        
+        for (let q in answers) {
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            const labels = document.querySelectorAll(`input[name="${q}"]`).forEach(radio => {
+                radio.parentElement.classList.remove('correct-answer', 'incorrect-answer');
+            });
+            
+            if (selected) {
+                if (selected.value === answers[q]) {
+                    selected.parentElement.classList.add('correct-answer');
+                    correct++;
+                } else {
+                    selected.parentElement.classList.add('incorrect-answer');
+                    document.querySelector(`input[name="${q}"][value="${answers[q]}"]`).parentElement.classList.add('correct-answer');
+                }
+            }
+        }
+        
+        const feedback = document.getElementById('feedback-ex5');
+        if (correct === 3) {
+            feedback.textContent = 'Верно! Вы внимательно прочитали текст.';
+            feedback.className = 'feedback correct';
+        } else {
+            feedback.textContent = `Верно ${correct} из 3.`;
+            feedback.className = 'feedback incorrect';
+        }
+    }
+
+    function calculateProgress() {
+        let score = 0;
+        let total = 4; // Ex1, Ex2, Ex3, Ex5
+        
+        // Check Ex1
+        const ex1Inputs = document.querySelectorAll('#ex1 input');
+        let ex1Correct = 0;
+        ex1Inputs.forEach(i => { if(normalize(i.value) === normalize(i.getAttribute('data-answer'))) ex1Correct++; });
+        if(ex1Correct === ex1Inputs.length) score++;
+        
+        // Check Ex2
+        if(document.querySelector('input[name="q1"]:checked')?.value === 'b' &&
+           document.querySelector('input[name="q2"]:checked')?.value === 'c' &&
+           document.querySelector('input[name="q3"]:checked')?.value === 'b') score++;
+           
+        // Check Ex3
+        const ex3Inputs = document.querySelectorAll('#ex3 input');
+        let ex3Correct = 0;
+        ex3Inputs.forEach(i => { if(normalize(i.value) === normalize(i.getAttribute('data-answer'))) ex3Correct++; });
+        if(ex3Correct === ex3Inputs.length) score++;
+        
+        // Check Ex5
+        if(document.querySelector('input[name="tf1"]:checked')?.value === 'false' &&
+           document.querySelector('input[name="tf2"]:checked')?.value === 'true' &&
+           document.querySelector('input[name="tf3"]:checked')?.value === 'false') score++;
+
+        const percent = Math.round((score / total) * 100);
+        document.getElementById('progress-fill').style.width = percent + '%';
+        document.getElementById('progress-text').textContent = percent;
+        
+        if (percent === 100) {
+            document.getElementById('stamp').style.display = 'block';
+        } else {
+            document.getElementById('stamp').style.display = 'none';
+        }
+    }
+
+    function resetAll() {
+        document.querySelectorAll('input[type="text"], textarea').forEach(i => {
+            i.value = '';
+            i.classList.remove('correct-answer', 'incorrect-answer');
+        });
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            r.parentElement.classList.remove('correct-answer', 'incorrect-answer');
+        });
+        document.querySelectorAll('.feedback').forEach(f => {
+            f.style.display = 'none';
+            f.className = 'feedback';
+        });
+        document.getElementById('progress-fill').style.width = '0%';
+        document.getElementById('progress-text').textContent = '0';
+        document.getElementById('stamp').style.display = 'none';
+        resetVocab();
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
